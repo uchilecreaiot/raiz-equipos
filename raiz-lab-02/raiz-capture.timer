@@ -1,0 +1,12 @@
+[Unit]
+Description=raiz-lab-02: foto del rizotron a horas fijas
+
+[Timer]
+# Cada 3 horas en punto, hora local: 00:00, 03:00, 06:00 ... 21:00
+OnCalendar=*-*-* 00/3:00:00
+# Sin foto extra al encender ni para recuperar horas perdidas con la Pi apagada
+Persistent=false
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,11 @@
+[Unit]
+Description=raiz-lab-02: lectura de DS18B20 x2 y DHT22 y envío (Rouze y BIOGROW)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=uchilecrea
+WorkingDirectory=/home/uchilecrea/raiz-camera
+ExecStart=/usr/bin/python3 /home/uchilecrea/raiz-camera/medir.py
+TimeoutStartSec=3min

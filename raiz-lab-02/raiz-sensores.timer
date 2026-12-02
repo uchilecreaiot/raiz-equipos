@@ -1,0 +1,9 @@
+[Unit]
+Description=raiz-lab-02: lectura de sensores cada 15 min (:00, :15, :30, :45, hora de Santiago)
+
+[Timer]
+OnCalendar=*-*-* *:00/15:00
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

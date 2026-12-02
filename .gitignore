@@ -1,0 +1,11 @@
+# Credenciales: nunca al repositorio
+*.env
+!config.env
+*.key
+*.env.pausado
+*.bak*
+
+# Datos y salidas
+*.jpg
+*.png
+__pycache__/

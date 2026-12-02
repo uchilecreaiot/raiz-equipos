@@ -1,0 +1,10 @@
+[Unit]
+Description=raiz-lab-02: reintento periodico del envio a BIOGROW IoT
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=15min
+RandomizedDelaySec=60s
+
+[Install]
+WantedBy=timers.target

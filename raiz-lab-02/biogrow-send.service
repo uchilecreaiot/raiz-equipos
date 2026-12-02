@@ -1,0 +1,13 @@
+[Unit]
+Description=raiz-lab-02: reintenta el envio de fotos pendientes a BIOGROW IoT
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=/home/uchilecrea/raiz-camera/biogrow.env
+
+[Service]
+Type=oneshot
+User=uchilecrea
+WorkingDirectory=/home/uchilecrea/raiz-camera
+ExecStart=/usr/bin/python3 /home/uchilecrea/raiz-camera/biogrow_send.py
+SuccessExitStatus=1
+TimeoutStartSec=20min
