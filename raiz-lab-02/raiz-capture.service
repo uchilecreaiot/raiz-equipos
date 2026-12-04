@@ -7,5 +7,9 @@ Wants=network-online.target
 Type=oneshot
 User=uchilecrea
 WorkingDirectory=/home/uchilecrea/raiz-camera
+# No __pycache__ next to the scripts
+Environment=PYTHONDONTWRITEBYTECODE=1
+# lgpio (relay) keeps its notification pipe here instead of next to the scripts
+Environment=LG_WD=/tmp
 ExecStart=/usr/bin/python3 /home/uchilecrea/raiz-camera/capture.py
 TimeoutStartSec=5min

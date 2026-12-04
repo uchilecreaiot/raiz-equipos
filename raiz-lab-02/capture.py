@@ -158,7 +158,6 @@ def main() -> int:
     parser.add_argument("--no-upload", action="store_true", help="capture and rectify only")
     args = parser.parse_args()
     setup_logging()
-    sys.dont_write_bytecode = True  # no __pycache__ next to the scripts
 
     config = CaptureConfig.load()
     relay = Relay(config.relay_pin, config.relay_active_low)

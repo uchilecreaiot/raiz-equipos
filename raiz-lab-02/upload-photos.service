@@ -10,6 +10,8 @@ ConditionPathExists=|/etc/raiz/biogrow.env
 Type=oneshot
 User=uchilecrea
 WorkingDirectory=/home/uchilecrea/raiz-camera
+# No __pycache__ next to the scripts
+Environment=PYTHONDONTWRITEBYTECODE=1
 ExecStart=/usr/bin/python3 /home/uchilecrea/raiz-camera/upload_photos.py
 # 1 only means some photos are still pending
 SuccessExitStatus=1
