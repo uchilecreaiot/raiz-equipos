@@ -1,0 +1,16 @@
+[Unit]
+Description=raiz-lab-02: retry the photos still queued for Rouze and BioGrow
+After=network-online.target
+Wants=network-online.target
+# Runs when at least one destination is configured
+ConditionPathExists=|/etc/raiz/rouze.env
+ConditionPathExists=|/etc/raiz/biogrow.env
+
+[Service]
+Type=oneshot
+User=uchilecrea
+WorkingDirectory=/home/uchilecrea/raiz-camera
+ExecStart=/usr/bin/python3 /home/uchilecrea/raiz-camera/upload_photos.py
+# 1 only means some photos are still pending
+SuccessExitStatus=1
+TimeoutStartSec=30min

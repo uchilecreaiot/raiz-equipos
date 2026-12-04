@@ -1,0 +1,11 @@
+[Unit]
+Description=raiz-lab-02: photograph the rhizotron and send it to Rouze
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=uchilecrea
+WorkingDirectory=/home/uchilecrea/raiz-camera
+ExecStart=/usr/bin/python3 /home/uchilecrea/raiz-camera/capture.py
+TimeoutStartSec=5min

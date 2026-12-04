@@ -1,0 +1,9 @@
+[Unit]
+Description=raiz-lab-02: retry queued photos every 15 min
+
+[Timer]
+OnCalendar=*-*-* *:07/15:00
+AccuracySec=1min
+
+[Install]
+WantedBy=timers.target
